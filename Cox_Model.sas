@@ -79,3 +79,24 @@ data oot_raw;
 run;
 
 
+
+
+/***** Check the Event Rate ******/
+proc means data=dev_raw mean p25 median p75;
+    var score util dti age time event;
+run;
+
+proc means data=oot_raw mean p25 median p75;
+    var score util dti age time event;
+run;
+
+
+
+proc phreg data=dev_raw;
+    model time*event(0) = score util dti age / ties=efron rl;
+    baseline out=dev_base survival=surv xbeta=xbeta;
+run;
+
+
+
+
